@@ -2,7 +2,7 @@ from IPython.core.display import display, HTML
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
-from sklearn.metrics import confusion_matrix
+from sklearn.metrics import confusion_matrix, precision_score, recall_score, f1_score
 
 
 def display_tensorboard():
@@ -122,11 +122,9 @@ def display_nvidia_smi():
     </script>
     '''))
 
-def confusion_matrix_plot(y_true, y_pred, figsize=(10, 6), cmap="Blues", cbar=False, lw=5):
+def confusion_matrix_plot(y_true, y_pred, figsize=(8, 6), cmap="Blues"):
     """
-    Plots a confusion matrix heatmap with annotated values and highlights 
-    the diagonal (true positives and true negatives) in lime green and 
-    off-diagonal elements (errors) in red.
+    Plots a simple confusion matrix heatmap and outputs classification metrics.
 
     Parameters
     ----------
@@ -134,47 +132,45 @@ def confusion_matrix_plot(y_true, y_pred, figsize=(10, 6), cmap="Blues", cbar=Fa
         Ground truth (true labels) of the binary classification problem.
     y_pred : array-like
         Predicted labels from the classification model.
-    figsize : tuple, optional, default=(10, 6)
+    figsize : tuple, optional, default=(8, 6)
         The size of the figure for the heatmap plot.
     cmap : str, optional, default="Blues"
         The colormap to use for the heatmap.
-    cbar : bool, optional, default=False
-        Whether to display a color bar for the heatmap.
-    lw : float, optional, default=5
-        Line width for the rectangle highlights.
 
     Returns
     -------
     None
-        The function displays the confusion matrix plot.
-
-    Raises
-    ------
-    ValueError
-        If `y_true` and `y_pred` have mismatched lengths.
-
-    Examples
-    --------
-    >>> from sklearn.metrics import confusion_matrix
-    >>> y_true = [0, 1, 0, 1, 1, 0, 1]
-    >>> y_pred = [0, 1, 0, 0, 1, 1, 1]
-    >>> confusion_matrix_plot(y_true, y_pred)
+        The function displays the confusion matrix plot and prints classification metrics.
     """
+    # Berechnung der Confusion Matrix
     cm = confusion_matrix(y_true, y_pred)
 
-    print(f"\n>>>Accuracy: {((cm[0][0] + cm[1][1]) / len(y_pred))*100:.2f}%\n")
-    
-    plt.figure(figsize=figsize) 
-    ax = sns.heatmap(data=cm, annot=True, fmt='d', cmap='Blues', xticklabels=['Predicted Negative', 'Predicted Positive'], yticklabels=['Actual Negative', 'Actual Positive'], cbar=cbar, linewidths=lw)
+    # Metriken berechnen
+    precision = precision_score(y_true, y_pred, zero_division=0)
+    recall = recall_score(y_true, y_pred, zero_division=0)
+    f1 = f1_score(y_true, y_pred, zero_division=0)
+    accuracy = (cm[0][0] + cm[1][1]) / cm.sum()
 
-    for i in range(cm.shape[0]): 
-        for j in range(cm.shape[1]): 
-            if i == j: 
-                ax.add_patch(plt.Rectangle((j, i), width=0.985, height=0.985, fill=False, edgecolor='lime', lw=lw)) 
-            else: 
-                ax.add_patch(plt.Rectangle((j, i), width=0.985, height=0.985, fill=False, edgecolor='red', lw=lw))
-        
-    plt.xlabel('Predicted') 
-    plt.ylabel('Actual') 
-    plt.title('Confusion Matrix') 
+    # Metriken ausgeben
+    print(f"Accuracy:  {accuracy:.2%}")
+    print(f"Precision: {precision:.2%}")
+    print(f"Recall:    {recall:.2%}")
+    print(f"F1-Score:  {f1:.2%}\n")
+
+    # Plot der Confusion Matrix
+    plt.figure(figsize=figsize)
+    sns.heatmap(
+        cm,
+        annot=True,
+        fmt="d",
+        cmap=cmap,
+        xticklabels=["Predicted: 0", "Predicted: 1"],
+        yticklabels=["Actual: 0", "Actual: 1"],
+        cbar=False,
+        annot_kws={"size": 14, "weight": "bold"},
+    )
+    plt.xlabel("Predicted Labels", fontsize=12)
+    plt.ylabel("Actual Labels", fontsize=12)
+    plt.title("Confusion Matrix", fontsize=14)
+    plt.tight_layout()
     plt.show()
