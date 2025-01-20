@@ -1,4 +1,9 @@
 from IPython.core.display import display, HTML
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.metrics import confusion_matrix
+
 
 def display_tensorboard():
     display(HTML('''
@@ -116,3 +121,60 @@ def display_nvidia_smi():
     }
     </script>
     '''))
+
+def confusion_matrix_plot(y_true, y_pred, figsize=(10, 6), cmap="Blues", cbar=False, lw=5):
+    """
+    Plots a confusion matrix heatmap with annotated values and highlights 
+    the diagonal (true positives and true negatives) in lime green and 
+    off-diagonal elements (errors) in red.
+
+    Parameters
+    ----------
+    y_true : array-like
+        Ground truth (true labels) of the binary classification problem.
+    y_pred : array-like
+        Predicted labels from the classification model.
+    figsize : tuple, optional, default=(10, 6)
+        The size of the figure for the heatmap plot.
+    cmap : str, optional, default="Blues"
+        The colormap to use for the heatmap.
+    cbar : bool, optional, default=False
+        Whether to display a color bar for the heatmap.
+    lw : float, optional, default=5
+        Line width for the rectangle highlights.
+
+    Returns
+    -------
+    None
+        The function displays the confusion matrix plot.
+
+    Raises
+    ------
+    ValueError
+        If `y_true` and `y_pred` have mismatched lengths.
+
+    Examples
+    --------
+    >>> from sklearn.metrics import confusion_matrix
+    >>> y_true = [0, 1, 0, 1, 1, 0, 1]
+    >>> y_pred = [0, 1, 0, 0, 1, 1, 1]
+    >>> confusion_matrix_plot(y_true, y_pred)
+    """
+    cm = confusion_matrix(y_true, y_pred)
+
+    print(f"\n>>>Accuracy: {((cm[0][0] + cm[1][1]) / len(y_pred))*100:.2f}%\n")
+    
+    plt.figure(figsize=figsize) 
+    ax = sns.heatmap(data=cm, annot=True, fmt='d', cmap='Blues', xticklabels=['Predicted Negative', 'Predicted Positive'], yticklabels=['Actual Negative', 'Actual Positive'], cbar=cbar, linewidths=lw)
+
+    for i in range(cm.shape[0]): 
+        for j in range(cm.shape[1]): 
+            if i == j: 
+                ax.add_patch(plt.Rectangle((j, i), width=0.985, height=0.985, fill=False, edgecolor='lime', lw=lw)) 
+            else: 
+                ax.add_patch(plt.Rectangle((j, i), width=0.985, height=0.985, fill=False, edgecolor='red', lw=lw))
+        
+    plt.xlabel('Predicted') 
+    plt.ylabel('Actual') 
+    plt.title('Confusion Matrix') 
+    plt.show()
