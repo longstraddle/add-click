@@ -5,10 +5,26 @@ import seaborn as sns
 from sklearn.metrics import confusion_matrix, precision_score, recall_score, f1_score
 
 
-def display_tensorboard():
-    display(HTML('''
+def display_tensorboard(subdirectory=""):
+    """
+    Display a button to copy the command to the clipboard to launch TensorBoard with a specified log directory.
+
+    Parameters:
+    subdirectory (str): The subdirectory to insert between the project directory 
+                        and the 'tensorboard-logs' directory for TensorBoard. 
+                        Defaults to an empty string, meaning no intermediate subdirectory is added.
+
+    Example:
+    >>> display_tensorboard('dnn_class_weights_100')
+    tensorboard --bind_all --logdir /home/dsrg/ad_click_marcel_friedrich/dnn_class_weights_100/tensorboard-logs &
+
+    """
+    base_logdir = "/home/dsrg/ad_click_marcel_friedrich"
+    logdir = f"{base_logdir}/{subdirectory}/tensorboard-logs" if subdirectory else f"{base_logdir}/tensorboard-logs"
+    
+    display(HTML(f'''
     <div style="position: relative; padding: 10px; background-color: #f5f5f5; border-radius: 5px;">
-        <pre id="code-block-tensorboard" style="margin: 0; white-space: pre-wrap;">tensorboard --bind_all --logdir /home/dsrg/ad_click_marcel_friedrich/tensorboard-logs &</pre>
+        <pre id="code-block-tensorboard" style="margin: 0; white-space: pre-wrap;">tensorboard --bind_all --logdir {logdir} &</pre>
         <button id="button-tensorboard" onclick="copyToClipboard('code-block-tensorboard', 'button-tensorboard')" 
             style="
                 margin-top: 10px; 
@@ -27,20 +43,20 @@ def display_tensorboard():
     </div>
 
     <script>
-    function copyToClipboard(blockId, buttonId) {
+    function copyToClipboard(blockId, buttonId) {{
         const codeBlock = document.getElementById(blockId).textContent.trim();
-        navigator.clipboard.writeText(codeBlock).then(() => {
+        navigator.clipboard.writeText(codeBlock).then(() => {{
             const button = document.getElementById(buttonId);
             button.style.backgroundColor = '#28a745'; // Green color for success
             button.textContent = 'Copied!';
-            setTimeout(() => {
+            setTimeout(() => {{
                 button.style.backgroundColor = '#007bff'; // Reset to original
                 button.textContent = 'Copy';
-            }, 2000); // Revert after 2 seconds
-        }).catch(err => {
+            }}, 2000); // Revert after 2 seconds
+        }}).catch(err => {{
             console.error("Error copying text: ", err);
-        });
-    }
+        }});
+    }}
     </script>
     '''))
 
@@ -83,6 +99,7 @@ def display_gpustat():
     </script>
     '''))
 
+
 def display_nvidia_smi():
     display(HTML('''
     <div style="position: relative; padding: 10px; background-color: #f5f5f5; border-radius: 5px;">
@@ -121,6 +138,7 @@ def display_nvidia_smi():
     }
     </script>
     '''))
+
 
 def confusion_matrix_plot(y_true, y_pred, figsize=(8, 6), cmap="Blues"):
     """
