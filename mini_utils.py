@@ -142,7 +142,8 @@ def display_nvidia_smi():
 
 def confusion_matrix_plot(y_true, y_pred, figsize=(8, 6), cmap="Blues"):
     """
-    Plots a simple confusion matrix heatmap and outputs classification metrics.
+    Plots a confusion matrix heatmap with absolute and percentage values 
+    (relative to the total sum of the confusion matrix) and outputs classification metrics.
 
     Parameters
     ----------
@@ -160,32 +161,47 @@ def confusion_matrix_plot(y_true, y_pred, figsize=(8, 6), cmap="Blues"):
     None
         The function displays the confusion matrix plot and prints classification metrics.
     """
-    # Berechnung der Confusion Matrix
+    from sklearn.metrics import confusion_matrix, precision_score, recall_score, f1_score
+    import matplotlib.pyplot as plt
+    import seaborn as sns
+    import numpy as np
+
+    # Calculate the confusion matrix
     cm = confusion_matrix(y_true, y_pred)
 
-    # Metriken berechnen
+    # Calculate classification metrics
     precision = precision_score(y_true, y_pred, zero_division=0)
     recall = recall_score(y_true, y_pred, zero_division=0)
     f1 = f1_score(y_true, y_pred, zero_division=0)
     accuracy = (cm[0][0] + cm[1][1]) / cm.sum()
 
-    # Metriken ausgeben
-    print(f"Accuracy:  {accuracy:.2%}")
-    print(f"Precision: {precision:.2%}")
-    print(f"Recall:    {recall:.2%}")
-    print(f"F1-Score:  {f1:.2%}\n")
+    # Print classification metrics
+    print(f"Accuracy:  {accuracy:.3%}")
+    print(f"Precision: {precision:.3%}")
+    print(f"Recall:    {recall:.3%}")
+    print(f"F1-Score:  {f1:.3%}\n")
 
-    # Plot der Confusion Matrix
+    # Calculate percentage values relative to the total sum of the confusion matrix
+    total = cm.sum()
+    cm_percent = cm / total * 100
+
+    # Create a combined matrix of absolute and percentage values
+    labels = np.asarray([
+        [f"{int(cm[i, j])}\n({cm_percent[i, j]:.3f}%)" for j in range(cm.shape[1])]
+        for i in range(cm.shape[0])
+    ])
+
+    # Plot the confusion matrix
     plt.figure(figsize=figsize)
     sns.heatmap(
         cm,
-        annot=True,
-        fmt="d",
+        annot=labels,
+        fmt="",
         cmap=cmap,
         xticklabels=["Predicted: 0", "Predicted: 1"],
         yticklabels=["Actual: 0", "Actual: 1"],
         cbar=False,
-        annot_kws={"size": 14, "weight": "bold"},
+        annot_kws={"size": 12, "weight": "bold"},
     )
     plt.xlabel("Predicted Labels", fontsize=12)
     plt.ylabel("Actual Labels", fontsize=12)
