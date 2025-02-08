@@ -45,7 +45,7 @@ My name is Marcel Friedrich. I study Data Science at the [University of Applied 
 │&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── 📄 dnn_1_layer_logits_weights_on_loss_result_with_relu.ipynb  
 │&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── 📄 dnn_1_layer_with_class_weights_4_with_logits.ipynb  
 │&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── 📄 dnn_1_layer_with_class_weights_100_with_logits.ipynb  
-│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── 📄 dnn_1_layer_with_class_weights_200_with_logits_ernesto.ipynb  
+│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── 📄 dnn_1_layer_with_class_weights_200_with_logits_.ipynb  
 │&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── 📄 dnn_1_layer_with_class_weights_200_with_logits.ipynb  
 │&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── 📄 dnn_1_layer_with_class_weights_300_with_logits.ipynb  
 │&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── 📄 dnn_1_layer_with_class_weights_convexcombi_on_loss_with_logits_no_weights_on_val_data.ipynb  
