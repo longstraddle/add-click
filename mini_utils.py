@@ -1014,3 +1014,55 @@ def most_frequent_when_missing(data, missing_attrs, target_attrs, pie_chart_widt
             fig.show()
     
     #return result
+
+
+
+
+
+def plot_missing_values_hist(data: pd.DataFrame, attributes: list):
+    """
+    Plots an interactive histogram showing the percentage of rows containing at least 1, 2, ..., missing values
+    in the specified attributes. Hovering over bars displays the absolute count of affected rows.
+    
+    The number of rows with no missing values is printed below the chart instead of being included in the plot.
+
+    Parameters:
+    data (pd.DataFrame): The input DataFrame.
+    attributes (list): List of column names to check for missing values.
+    """
+    missing_counts = data[attributes].isnull().sum(axis=1)
+
+    # Compute percentage and absolute count of rows with at least k missing values
+    missing_data = {
+        "At Least k Missing Values": list(range(1, len(attributes) + 1)),
+        "Percentage of Rows (%)": [(missing_counts >= k).mean() * 100 for k in range(1, len(attributes) + 1)],
+        "Absolute Count": [(missing_counts >= k).sum() for k in range(1, len(attributes) + 1)]
+    }
+
+    df_missing = pd.DataFrame(missing_data)
+
+    # Get count of complete rows (exactly 0 missing values)
+    complete_rows = (missing_counts == 0).sum()
+
+    # Define color scale: High percentages (bad) in red, low percentages (good) in green
+    fig = px.bar(df_missing, 
+                 x="At Least k Missing Values", 
+                 y="Percentage of Rows (%)", 
+                 hover_data={"Absolute Count": True}, 
+                 labels={"Percentage of Rows (%)": "Percentage of Rows"}, 
+                 color="Percentage of Rows (%)",
+                 color_continuous_scale=["green", "yellow", "red"])
+
+    fig.update_traces(textposition='none')  # Remove text labels from bars
+    fig.update_layout(
+        title="Percentage of Rows with Missing Values",
+        xaxis_title="At Least k Missing Values",
+        yaxis_title="Percentage of Rows (%)",
+        hovermode="x"
+    )
+
+    fig.show()
+
+    # Print number of complete rows below the chart
+    print(f"Number of complete rows (no missing values): {complete_rows}")
+
