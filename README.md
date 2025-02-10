@@ -6,6 +6,13 @@ This repository aims to solve a binary classification problem using machine lear
 ## Creator
 My name is Marcel Friedrich. I study Data Science at the [University of Applied Science](https://www.fh-zwickau.de/english/) in Zwickau, Germany. The time I started working on this project I was in the 3rd semester.
 
+## Roadmap
+I recommend exploring the notebooks in the following order:
+start with the EDA (exploratory_data_analysis.ipynb) to get to know and better understand the data set. Then look at the notebook via dimension reduction (dimension_reduction.ipynb). Then it makes sense to look at the preparations in the preprocessing_all_data.ipynb notebook. Finally, you can take a look at the three models that I have trained. The CatBoost (cat_boost_with_weights.ipynb) has the highest accuracy. In second place is the XGBoost (xgboost_with_weights.ipynb) and the neural net (dnn_1_layer.ipynb) did not perform well.  
+The data folder contains all sorts of data that come from preprocessing.  
+The trial_and_error folder has some failed work. It exists for documentation reasons.  
+The mini_utils.py is a module that I have written. It mainly contains functions that are useful for displaying distributions. Each function has a docstring.
+
 ## Directory Structure
 📂 ad_click_marcel_friedrich  
 ├── 📄 README.md  
