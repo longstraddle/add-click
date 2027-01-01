@@ -1,1 +1,4 @@
 backups/
+.venv/
+tensorboard-logs/
+catboost_info/

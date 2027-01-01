@@ -13,13 +13,34 @@ The data folder contains all sorts of data that come from preprocessing.
 The trial_and_error folder has some failed work. It exists for documentation reasons.  
 The mini_utils.py is a module that I have written. It mainly contains functions that are useful for displaying distributions. Each function has a docstring.
 
+## Setup
+The notebooks run with Python 3.10 or 3.11. The versions in requirements.txt match the environment the notebooks were created in, where it is known. preprocessing_all_data.ipynb is stored in [Git LFS](https://git-lfs.com), so install Git LFS before cloning.
+
+```
+git clone https://github.com/longstraddle/add-click.git
+cd add-click
+python -m venv .venv
+.venv\Scripts\activate          # Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+jupyter lab
+```
+
+All paths are relative to the folder of the notebook. Running a notebook overwrites its saved outputs.
+
+- **Hyperparameter search:** the CatBoost, XGBoost and neural network notebooks use the package `bias-variance-agent`. It is only available from the package server of the university (requirements-university.txt). Outside of the university network these notebooks can be read, but not run.
+- **Missing data:** trial_and_error/dnn_2_layer_with_class_weights_4_with_logits.ipynb also needs the files in `data_balanced`, which were never part of this repository.
+- **Raw data:** data/ad_click_dataset.csv is the unchanged [Kaggle data set](https://www.kaggle.com/datasets/marius2303/ad-click-prediction-dataset) by Ciobanu Marius, licensed under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+
 ## Directory Structure
-📂 ad_click_marcel_friedrich  
+📂 add-click  
 ├── 📄 README.md  
+├── 📄 requirements.txt  
+├── 📄 requirements-university.txt  
 ├── 📂 data  
 │&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── 📄 X_dummies_one_hot_median_age.csv  
 │&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── 📄 X_dummies_one_hot_median_age_10k.csv  
 │&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── 📄 X_dummies_one_hot_median_age_id_count.csv  
+│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── 📄 ad_click_dataset.csv  
 │&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── 📄 data.csv  
 │&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── 📄 data_with_id_count.csv  
 │&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── 📄 x_train_dummies_one_hot.csv  

@@ -1,7 +1,8 @@
-from IPython.core.display import display, HTML
+from IPython.display import display, HTML
 import numpy as np
 import pandas as pd 
 import os 
+from pathlib import Path
 import matplotlib.pyplot as plt
 import seaborn as sns
 import plotly.express as px                              # Interactive plots
@@ -24,21 +25,20 @@ def display_tensorboard(subdirectory=""):
     Display a button to copy the command to the clipboard to launch TensorBoard with a specified log directory.
 
     Parameters:
-    subdirectory (str): The subdirectory to insert between the project directory 
+    subdirectory (str): The subdirectory to insert between the current working directory 
                         and the 'tensorboard-logs' directory for TensorBoard. 
                         Defaults to an empty string, meaning no intermediate subdirectory is added.
 
     Example:
     >>> display_tensorboard('dnn_class_weights_100')
-    tensorboard --bind_all --logdir /home/dsrg/ad_click_marcel_friedrich/dnn_class_weights_100/tensorboard-logs &
+    tensorboard --bind_all --logdir "<working directory>/dnn_class_weights_100/tensorboard-logs" &
 
     """
-    base_logdir = "/home/dsrg/ad_click_marcel_friedrich"
-    logdir = f"{base_logdir}/{subdirectory}/tensorboard-logs" if subdirectory else f"{base_logdir}/tensorboard-logs"
+    logdir = (Path.cwd() / subdirectory / "tensorboard-logs").as_posix()
     
     display(HTML(f'''
     <div style="position: relative; padding: 10px; background-color: #f5f5f5; border-radius: 5px;">
-        <pre id="code-block-tensorboard" style="margin: 0; white-space: pre-wrap;">tensorboard --bind_all --logdir {logdir} &</pre>
+        <pre id="code-block-tensorboard" style="margin: 0; white-space: pre-wrap;">tensorboard --bind_all --logdir "{logdir}" &</pre>
         <button id="button-tensorboard" onclick="copyToClipboard('code-block-tensorboard', 'button-tensorboard')" 
             style="
                 margin-top: 10px; 
