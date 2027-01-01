@@ -91,9 +91,6 @@ All paths are relative to the folder of the notebook. Running a notebook overwri
 
 # Ad click prediction on online advertisements by means of AI
 
-Prof. Dr. Mike Espig, WHZ – University of Applied Sciences Zwickau
-
-
 This dataset offers valuable insights into user behavior and their interactions with online advertising. The primary goal is to predict whether a user will click on an advertisement based on various demographic, behavioral, and contextual features. The dataset is particularly suitable for building binary classification models, enabling the analysis of factors that influence user engagement with ads.
 
 
